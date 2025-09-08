@@ -5,9 +5,8 @@ public class Main10 {
             int count = (Integer.parseInt(System.console().readLine("Hur många värden vill du ha? ")));
             int[] numbers = new int[count];
             for (int i = 0; i < count; i++) {
-                numbers[i] = (int) (Math.random() * 101);
+                numbers[i] = Integer.parseInt(System.console().readLine("ange värde " + (i+1)  + ": "));
             }
-            System.out.println(Arrays.toString(numbers));
             int maxNr = findMax(numbers);
             int minNr = findMin(numbers);
             int sum = totalResult(numbers);
@@ -21,7 +20,6 @@ public class Main10 {
 
     public static int findMax(int[] numbers) {
         int maxNr = numbers[0]; //max värdet sätts till första lagringsutrymmet
-
         for (int i = 0; i < numbers.length; i++) {
             if(numbers[i] > maxNr){
                 maxNr = numbers[i];
