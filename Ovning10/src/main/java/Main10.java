@@ -1,20 +1,32 @@
+import java.util.Arrays;
+
 public class Main10 {
     public static void main(String[] args) {
-        int[] numbers = {5, 12, 8, 21, 3};
-        int max = numbers[0]; //max värdet sätts till första lagringsutrymmet
-        int min = numbers[0]; //min värdet --||--
+        int count = (Integer.parseInt(System.console().readLine("Hur många värden vill du ha? ")));
+        int[] numbers = new int[count];
+        for(int i=0; i<count; i++){
+            numbers[i] = (int)(Math.random()*101);
+        }
+        System.out.println(Arrays.toString(numbers));
+        findMaxMin(numbers);
+    }
+
+    private static void findMaxMin(int[] numbers) {
+        int maxNr = numbers[0]; //max värdet sätts till första lagringsutrymmet
+        int minNr = numbers[0]; //min värdet --||--
         int sum = 0;
-        for(int i = 0; i < numbers.length; i++){
-            if(numbers[i] > max){ //Checkar värdet på platsen mot max värdet och byter max värdet om det är större
-                max = numbers[i];
-            }
-            else if(numbers[i] < min){ //ditto fast för minsta värdet.
-                min = numbers[i];
+        for (int i = 0; i < numbers.length; i++) {
+            if(numbers[i] > maxNr){
+                maxNr = numbers[i];
+            } else if (numbers[i] < minNr) {
+                minNr = numbers[i];
             }
             sum += numbers[i]; //adderar värdena på platsen i en variabel.
         }
+        double avgNr = ((double)sum)/numbers.length;
         System.out.println("Totalt: " + sum);
-        System.out.println("max: " + max + " " + "min: " + min);
+        System.out.println("Average: " + avgNr);
+        System.out.println("max: " + maxNr + " " + "min: " + minNr);
     }
 }
 
